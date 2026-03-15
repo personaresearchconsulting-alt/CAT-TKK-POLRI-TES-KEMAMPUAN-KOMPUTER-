@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Utama - Persona Research & Consulting</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Montserrat:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --midnight: #2e1a47; 
+            --warm-ivory: #f7f3ee; 
+            --sand-gold: #bca37a; 
+            --charcoal: #333333;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--warm-ivory);
+            font-family: 'Montserrat', sans-serif;
+            color: var(--charcoal);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            padding: 5vh 5%;
+            text-align: center;
+            border-bottom: 1px solid rgba(46, 26, 71, 0.1);
+        }
+
+        .brand-name {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(24px, 5vw, 42px);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--midnight);
+            margin-bottom: 10px;
+        }
+
+        #login-overlay {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: white;
+            padding: 40px;
+            border-radius: 2px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .login-card h2 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-style: italic;
+        }
+
+        .input-group { margin-bottom: 25px; text-align: left; }
+        .input-group label { font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; }
+        .input-group input {
+            width: 100%;
+            border: none;
+            border-bottom: 2px solid #ddd;
+            padding: 10px 0;
+            font-size: 16px;
+            outline: none;
+        }
+        .input-group input:focus { border-bottom-color: var(--midnight); }
+
+        .btn-gold {
+            background: var(--midnight);
+            color: white;
+            border: none;
+            padding: 15px;
+            width: 100%;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            cursor: pointer;
+            transition: 0.4s;
+        }
+        .btn-gold:hover { background: var(--sand-gold); }
+
+        #menu-section {
+            display: none;
+            flex: 1;
+            max-width: 1000px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 50px 5%;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .menu-card {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            text-decoration: none;
+            color: var(--midnight);
+            border: 1px solid rgba(46, 26, 71, 0.05);
+            transition: 0.3s;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--sand-gold);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        .menu-card h3 { font-size: 14px; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; }
+
+        footer {
+            padding: 30px;
+            text-align: center;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .error { color: #c0392b; font-size: 12px; margin-top: 10px; display: none; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1 class="brand-name">Persona Research & Consulting</h1>
+</header>
+
+<div id="login-overlay">
+    <div class="login-card">
+        <h2>Akses Portal Digital</h2>
+        <form onsubmit="checkAuth(event)">
+            <div class="input-group">
+                <label>Kata Sandi</label>
+                <input type="password" id="pass" required placeholder="••••••••">
+            </div>
+            <button type="submit" class="btn-gold">Masuk</button>
+            <div id="errorBox" class="error"></div>
+        </form>
+    </div>
+</div>
+
+<div id="menu-section">
+    <div style="text-align: center; margin-bottom: 40px;">
+        <p style="font-family: 'Playfair Display', serif; font-style: italic;">Pilih Modul Ujian CAT:</p>
+    </div>
+    <div class="menu-grid">
+        <a href="excel.html" class="menu-card"><h3>MS Excel</h3></a>
+        <a href="word.html" class="menu-card"><h3>MS Word</h3></a>
+        <a href="powerpoint.html" class="menu-card"><h3>MS PowerPoint</h3></a>
+        <a href="internet.html" class="menu-card"><h3>Internet & Jaringan</h3></a>
+    </div>
+</div>
+
+<footer>
+    BERLAKU S.D. 01 AGUSTUS 2026 | WA: 0877 4251 5786
+</footer>
+
+<script>
+    function checkAuth(e) {
+        e.preventDefault();
+        const pass = document.getElementById('pass').value;
+        const errorBox = document.getElementById('errorBox');
+        
+        const correctPass = "bimbelcerdasntb";
+        const expiryDate = new Date("2026-08-01");
+        const today = new Date();
+
+        if (today > expiryDate) {
+            errorBox.innerText = "Masa akses telah berakhir.";
+            errorBox.style.display = "block";
+            return;
+        }
+
+        if (pass === correctPass) {
+            document.getElementById('login-overlay').style.display = 'none';
+            document.getElementById('menu-section').style.display = 'block';
+        } else {
+            errorBox.innerText = "Kata sandi salah.";
+            errorBox.style.display = "block";
+        }
+    }
+</script>
+
+</body>
+</html>
